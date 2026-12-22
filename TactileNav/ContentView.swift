@@ -62,6 +62,10 @@ struct ContentView: View {
                         }
                     }
                     .accessibilityHint("Searches OpenStreetMap for anywhere in the world, downloads the streets around it, and opens them as a tactile map. Needs an internet connection the first time")
+
+                    NavigationLink("TMAP (Portland)",
+                                   destination: TMapScreen())
+                        .accessibilityHint("Opens an experimental tactile map of Portland made from a LightHouse TMAP export. Drag one finger to explore the streets by touch, and double tap an intersection to open it. Every line feels the same, because the export does not say which lines are streets, paths or crossings")
                 }
 
                 Section("Tools") {
@@ -69,9 +73,6 @@ struct ContentView: View {
                                    destination: FeedbackCustomizationTesterView())
                     NavigationLink("Data Files",
                                    destination: FilesListView())
-                    NavigationLink("TMAP (Portland)",
-                                   destination: TMapScreen())
-                        .accessibilityHint("Opens an experimental tactile map of Portland made from a LightHouse TMAP export. Drag one finger to explore the streets by touch, and double tap an intersection to open it. Every line feels the same, because the export does not say which lines are streets, paths or crossings")
                 }
             }
             .navigationTitle("TactileNav")
