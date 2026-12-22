@@ -469,6 +469,10 @@ final class IntersectionTouchView: UIView {
     /// Double tap anywhere: go back. Same gesture that opened the screen.
     var onDoubleTap: (() -> Void)?
 
+    /// The map this close-up was opened from, for the session log. The SwiftUI wrapper always
+    /// sets it; the default only covers a view built directly, as the tests do.
+    var origin: CloseUpOrigin = .congressSquare
+
     private(set) var scene: IntersectionScene?
 
     // MARK: Logging
@@ -662,15 +666,20 @@ final class IntersectionTouchView: UIView {
     /// Opens a session the first time a finger arrives, recording everything needed to read a
     /// trace back afterwards: which junction, at what scale, and what was drawn on it.
     private func startLoggingIfNeeded() {
-        guard !loggingStarted, let scene else { return }
+        guard !loggingStarted, let metadata = sessionMetadata() else { return }
         loggingStarted = true
         sessionStart = Date()
+        logger.startSession(metadata: metadata)
+    }
 
+    /// The header written at the top of a session. `nil` until there is a scene to describe.
+    func sessionMetadata() -> [String: String]? {
+        guard let scene else { return nil }
         func count(_ surface: IntersectionSurface) -> Int {
             scene.pieces.filter { $0.surface == surface }.count
         }
-        logger.startSession(metadata: [
-            "map": "CongressSquare",
+        return [
+            "map": origin.logName,
             "screen": "IntersectionCloseUp",
             "junction": scene.junction.id,
             "junctionName": scene.junction.announcement,
@@ -688,7 +697,7 @@ final class IntersectionTouchView: UIView {
             "viewSize": "\(Int(scene.size.width))x\(Int(scene.size.height))",
             "audible": isAudible ? "yes" : "no",
             "voiceOver": UIAccessibility.isVoiceOverRunning ? "on" : "off",
-        ])
+        ]
     }
 
     private func endLogging() {
@@ -748,6 +757,8 @@ struct IntersectionTactileView: UIViewRepresentable {
 
     let junction: Intersection
     let map: StreetMap
+    /// Which map this was opened from. See `CloseUpOrigin`.
+    let origin: CloseUpOrigin
     /// The study route, if this junction sits on one. See `IntersectionTouchView.route`.
     var route: RouteScene?
     /// Silenced while traffic is playing — see `IntersectionTouchView.isAudible`.
@@ -757,6 +768,7 @@ struct IntersectionTactileView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> IntersectionTouchView {
         let view = IntersectionTouchView(frame: .zero)
+        view.origin = origin
         view.source = (junction, map)
         view.route = route
         view.isAudible = isAudible
@@ -769,6 +781,7 @@ struct IntersectionTactileView: UIViewRepresentable {
         if view.source?.junction.id != junction.id {
             view.source = (junction, map)
         }
+        view.origin = origin
         view.route = route
         view.isAudible = isAudible
         view.onDoubleTap = onDoubleTap

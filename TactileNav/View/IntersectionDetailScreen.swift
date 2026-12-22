@@ -19,10 +19,35 @@
 import SwiftUI
 import UIKit
 
+/// The map a junction close-up was opened from.
+///
+/// The close-up is shared by every street map, and two things on it depend on where the reader
+/// came from: where the Back button says it goes, and which map a session log is filed under.
+/// Each caller states its own, so a new map cannot silently inherit Congress Square's.
+struct CloseUpOrigin {
+    /// VoiceOver's hint on the Back button.
+    let backHint: String
+    /// The `map` value in the close-up's session log.
+    let logName: String
+
+    static let congressSquare = CloseUpOrigin(
+        backHint: "Returns to the Congress Square map", logName: "CongressSquare")
+
+    static let tmap = CloseUpOrigin(
+        backHint: "Returns to the \(TMapScreen.mapName)", logName: "TMAP")
+
+    /// Named for the place searched for, the same way that map's own label is.
+    static func findAPlace(_ placeName: String) -> CloseUpOrigin {
+        CloseUpOrigin(backHint: "Returns to the \(placeName) map", logName: "FindAPlace")
+    }
+}
+
 struct IntersectionDetailScreen: View {
 
     let junction: Intersection
     let map: StreetMap
+    /// Which map this was opened from. See `CloseUpOrigin`.
+    let origin: CloseUpOrigin
     /// The study route, if the screen this junction was opened from had one showing.
     var route: RouteScene?
 
@@ -43,7 +68,7 @@ struct IntersectionDetailScreen: View {
         // The junction, and nothing else. Everything that was written underneath — the name,
         // the arms, the gesture hints — is said on arrival instead, so the drawing gets the
         // whole screen and there is nothing to read past to reach it.
-        IntersectionTactileView(junction: junction, map: map, route: route,
+        IntersectionTactileView(junction: junction, map: map, origin: origin, route: route,
                                 commands: commands, onDoubleTap: goBack)
             .ignoresSafeArea(edges: .bottom)
         .navigationTitle("Intersection")
@@ -58,7 +83,7 @@ struct IntersectionDetailScreen: View {
                     Label("Back", systemImage: "chevron.backward")
                 }
                 .accessibilityLabel("Back")
-                .accessibilityHint("Returns to the Congress Square map")
+                .accessibilityHint(origin.backHint)
             }
         }
         // No one-finger swipe-back — one finger is exploration here.

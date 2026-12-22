@@ -69,6 +69,9 @@ struct ContentView: View {
                                    destination: FeedbackCustomizationTesterView())
                     NavigationLink("Data Files",
                                    destination: FilesListView())
+                    NavigationLink("TMAP (Portland)",
+                                   destination: TMapScreen())
+                        .accessibilityHint("Opens an experimental tactile map of Portland made from a LightHouse TMAP export. Drag one finger to explore the streets by touch, and double tap an intersection to open it. Every line feels the same, because the export does not say which lines are streets, paths or crossings")
                 }
             }
             .navigationTitle("TactileNav")

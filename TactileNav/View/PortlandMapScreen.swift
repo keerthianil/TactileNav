@@ -63,6 +63,7 @@ struct PortlandMapScreen: View {
             // The builder is unconditional for the same reason: see `OpenJunction`.
             .navigationDestination(item: $openJunction) { selection in
                 IntersectionDetailScreen(junction: selection.junction, map: selection.map,
+                                         origin: .congressSquare,
                                          route: selection.route,
                                          onLeave: { openJunction = nil })
             }

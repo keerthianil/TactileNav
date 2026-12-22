@@ -73,6 +73,7 @@ struct ExplorerMapScreen: View {
         .ignoresSafeArea(edges: .bottom)
         .navigationDestination(item: $openJunction) { selection in
             IntersectionDetailScreen(junction: selection.junction, map: selection.map,
+                                     origin: .findAPlace(place.name),
                                      onLeave: { openJunction = nil })
         }
         .navigationTitle(place.name)
