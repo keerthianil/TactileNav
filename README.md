@@ -12,9 +12,9 @@ The home screen has two sections.
 | Maps | **Congress Square** | A pannable tactile street map of downtown Portland, Maine, from a bundled OpenStreetMap extract, with a study route marked on it. Double tap a junction to open it. |
 | Maps | **Street Crossing Audio** | Simulated traffic at one real junction (Congress Street at High Street), for practising when to step off by ear. |
 | Maps | **Find a Place** | Search anywhere by postcode, street or landmark. The street network around it is downloaded from OpenStreetMap and opened as the same kind of tactile map. |
+| Maps | **TMAP (Portland)** | **Experimental.** A LightHouse TMAP tactile-map export of Woodfords Corner, explored by touch, with junctions found by lining the drawing up with OpenStreetMap. |
 | Tools | **Feedback Customization Tester** | A haptic sandbox: tap one of five patterns to feel it. |
 | Tools | **Data Files** | The CSV touch logs, to share or delete. |
-| Tools | **TMAP (Portland)** | **Experimental.** A LightHouse TMAP tactile-map export of Woodfords Corner, explored by touch, with junctions found by lining the drawing up with OpenStreetMap. |
 
 Congress Square, Find a Place and TMAP all open junctions into the same **intersection close-up**
 (described under Congress Square below).
@@ -229,9 +229,9 @@ by hand against the real services.
 
 ## TMAP (experimental)
 
-Listed under Tools because it is an experiment: how far the street map's touch and feedback carry over
-to a **LightHouse TMAP** export. TMAP turns an address into an embossable SVG. The bundled export is
-Woodfords Corner, Portland.
+The last entry in the Maps section, and an experiment: how far the street map's touch and feedback
+carry over to a **LightHouse TMAP** export. TMAP turns an address into an embossable SVG. The bundled
+export is Woodfords Corner, Portland.
 
 **What is drawn is the export.** `Tactile-Map.svg` is parsed (`TMAP/Model/TMapDocument.swift`) and
 fitted to the screen, so the whole sheet is visible at once. There is no panning, and two fingers move
@@ -304,7 +304,6 @@ is exactly why it is so hard to hear coming.
   The selection is not read anywhere else and does not change the feedback on any map. Needs a device.
 - **Data Files** — every CSV touch log in the app's Documents directory, with share and delete. See
   Logging.
-- **TMAP (Portland)** — see above.
 
 ## Gestures
 

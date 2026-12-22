@@ -5,7 +5,7 @@
 //  The TMAP experiment: LightHouse's tactile map of a Portland address, explored the way the
 //  Congress Square map is.
 //
-//  An experiment, and listed under Tools rather than Maps for that reason. It shows how far the
+//  An experiment, listed last in the Maps section. It shows how far the
 //  street map's touch and feedback carry over to a TMAP export and — because the export is a
 //  drawing rather than a map — where they stop. `TMapDocument` sets out what the file does and
 //  does not say; `TMapStreetNetwork` sets out what OpenStreetMap adds to it, which is the
