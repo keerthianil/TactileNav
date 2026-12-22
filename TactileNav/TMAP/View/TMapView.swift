@@ -80,7 +80,9 @@ final class TMapCanvasView: UIView {
 
         drawJunctions(fit: fit, in: ctx)
         drawOrientation(fit: fit, in: ctx)
-        drawMarkers(fit: fit, in: ctx)
+        // The export's address marker (`document.markers`) is parsed but not drawn: it has no
+        // feedback of its own, and drawn at locator size it covered the Woodfords Corner box.
+
         // The codes as TMAP's own print map shows them. A full name would not fit: the labels
         // sit in the margin beyond the end of each line, with a few millimetres to the edge.
         for label in document.streetLabels {
@@ -123,24 +125,6 @@ final class TMapCanvasView: UIView {
         }
         if let north = document.northLabel {
             draw(north.text, at: north, fit: fit, color: StreetMapSizing.orientationColor)
-        }
-    }
-
-    /// The address marker, in the app's locator style — it marks the same thing the locator
-    /// does, the place the map was made for. Drawn only: it has no feedback of its own, because
-    /// the export's key names it ", ME, USA" with the address left blank.
-    private func drawMarkers(fit: TMapFit, in ctx: CGContext) {
-        let diameter = StreetMapSizing.locatorDiameter
-        let border = max(PhysicalDimensions.mmToPoints(StreetMapSizing.locatorBorderMM), 1)
-        for marker in document.markers {
-            let center = fit.toView(marker)
-            let box = CGRect(x: center.x - diameter / 2, y: center.y - diameter / 2,
-                             width: diameter, height: diameter)
-            ctx.setFillColor(StreetMapSizing.locatorColor)
-            ctx.fillEllipse(in: box)
-            ctx.setStrokeColor(StreetMapSizing.locatorBorderColor)
-            ctx.setLineWidth(border)
-            ctx.strokeEllipse(in: box.insetBy(dx: border / 2, dy: border / 2))
         }
     }
 
